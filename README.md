@@ -1,53 +1,43 @@
-# AQI Prediction and Trend Analysis Using Machine Learning
+# AQI Prediction
 
-## 📘 Overview
+A machine learning study that predicts the Air Quality Index from six pollutants: PM2.5, PM10, O₃, NO₂, SO₂ and CO. Related publication: *Air Quality Forecasting Using AI/ML*, IJARESM, March 2025.
 
-This project presents a hybrid machine learning and deep learning model to accurately predict the Air Quality Index (AQI) and analyze long-term pollution trends. Conducted as part of a B.Sc. IT academic submission at Thakur College of Science and Commerce, the study integrates a variety of ML techniques—including Logistic Regression, SVM, CNN, and XGBoost—with Holt’s Linear Exponential Smoothing for enhanced AQI forecasting. It aims to support public health and environmental planning through reliable real-time air quality predictions.
+## Approach
 
-## 🧠 Key Objectives
+- **Regression:** linear regression, XGBoost, a 1D CNN, and a hybrid that combines XGBoost and CNN predictions with linear regression
+- **Classification:** logistic regression and a linear SVM, predicting whether AQI is above or below the median
+- **Time series:** ARIMA and Holt's linear exponential smoothing
 
-- Predict concentrations of major pollutants: PM2.5, PM10, NO₂, SO₂, CO, and O₃.
-- Classify AQI into standard categories (Good to Severe) using ML classifiers.
-- Forecast future AQI values using time-series models for proactive health alerts.
-- Compare performance between traditional ML models and hybrid deep learning systems.
+The dataset has 1,026 rows. Models use an 80/20 train-test split.
 
-## 🧪 Techniques and Methodologies
+## Results
 
-- **Machine Learning Models**: Logistic Regression, SVM, XGBoost
-- **Deep Learning**: Convolutional Neural Networks (CNNs)
-- **Hybrid Modeling**: Stacked ensemble integrating CNN, XGBoost, and Linear Regression
-- **Forecasting**: Holt’s Linear Exponential Smoothing
-- **Validation**: Train-test split, cross-validation, rolling window approach
-- **Metrics**: Accuracy, MSE, RMSE, MAE, MAPE
+Figures are from the saved output of `OJT.ipynb`. RMSE is the square root of the reported MSE.
 
-## 📊 Performance
+| Regression model | MSE | RMSE |
+| --- | --- | --- |
+| Linear regression | 637.73 | 25.25 |
+| 1D CNN | 308.09 | 17.55 |
+| Hybrid (XGBoost + CNN) | 258.26 | 16.07 |
+| XGBoost | 258.13 | 16.07 |
 
-| Model              | Accuracy (%) | MAE  | RMSE |
-|-------------------|--------------|------|------|
-| Logistic Regression | 97.00        | -    | -    |
-| SVM                | 96.00        | -    | -    |
-| Hybrid Model       | 97.07        | 5.2  | 7.1  |
-| Holt’s Smoothing   | -            | 5.6  | 7.4  |
+The hybrid's predictions were within 10 AQI units of the true value for 97.07% of test rows. It performed about the same as XGBoost alone.
 
-## 📈 Key Features
+| Above/below-median classifier | Accuracy |
+| --- | --- |
+| Logistic regression | 97% |
+| Linear SVM | 96% |
 
-- Comprehensive data preprocessing and normalization
-- Feature correlation analysis (heatmaps)
-- Real-time adaptability using ensemble learning
-- AQI classification aligned with Indian National AQI standards
-- Visualizations of pollutant trends and prediction convergence
+## Limitations
 
-## 🔬 Research Impact
+- A single train-test split, with no cross-validation
+- The classifiers separate two classes, not the full Good-to-Severe scale
+- The dataset is not in this repository, so the notebook needs your own copy
 
-This study demonstrates how ML and DL models can significantly improve air quality forecasting. The findings help develop early warning systems, support environmental policymaking, and promote public awareness of pollution levels.
+## Run it
 
-## 📁 Project Structure
+Open `OJT.ipynb` in Google Colab, then change the `read_csv` path to your dataset. It needs the columns `City`, `AQI`, `PM2.5`, `PM10`, `O3`, `NO2`, `SO2` and `CO`.
 
-```
-/data             # Cleaned and processed datasets
-/models           # Trained ML and DL models
-/notebooks        # Jupyter notebooks for EDA, training, and evaluation
-/scripts          # Core implementation scripts
-/reports          # Documentation and visualizations
-README.md         # Project summary and usage guide
-```
+## Stack
+
+Python, pandas, scikit-learn, XGBoost, TensorFlow/Keras, statsmodels, Matplotlib, Seaborn
